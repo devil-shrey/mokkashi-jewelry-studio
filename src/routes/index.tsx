@@ -5,6 +5,8 @@ import { ArrowRight, Search } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { PhotoStudio } from "@/components/photo-studio";
+import { JewelleryInspiration } from "@/components/jewellery-inspiration";
+import bridalPhoto from "@/assets/bridal-red.jpg.asset.json";
 import { useCartStore } from "@/lib/cart-store";
 import { getProducts, type ShopifyProduct } from "@/lib/shopify";
 
@@ -126,6 +128,7 @@ function Index() {
   return (
     <div className="home-page">
       <section className="hero" aria-labelledby="hero-title">
+        <div className="hero__glitter" aria-hidden="true">{Array.from({ length: 14 }, (_, index) => <span key={index}>✦</span>)}</div>
         <div className="hero__copy">
           <p className="hero__eyebrow">A modern heirloom, made for you</p>
           <h1 id="hero-title">A little gold.<br /><em>A lot of you.</em></h1>
@@ -137,7 +140,7 @@ function Index() {
         </div>
         <div className="hero__art" aria-hidden="true">
           <span className="hero__corner">Inspired by India</span>
-          <span className="hero__halo" />
+          <img className="hero__jewellery" src={bridalPhoto.url} alt="" width={720} height={900} fetchPriority="high" />
           <span className="hero__art-caption">Adorn the everyday</span>
         </div>
       </section>
@@ -171,14 +174,14 @@ function Index() {
             <input aria-label="Search jewellery" type="search" placeholder="Search the collection" value={draftQuery} onChange={(event) => setDraftQuery(event.currentTarget.value)} />
             <Button type="submit" size="sm" variant="ghost">Search</Button>
           </form>
-          <span className="collection-toolbar__count">{filteredProducts.length} {filteredProducts.length === 1 ? "piece" : "pieces"}</span>
+          <span className="collection-toolbar__count">{products.length ? `${filteredProducts.length} ${filteredProducts.length === 1 ? "piece" : "pieces"}` : "Style inspiration"}</span>
         </div>
 
         {filteredProducts.length ? (
           <div className="product-grid">
             {filteredProducts.map((product) => <ProductCard key={product.id} product={product} />)}
           </div>
-        ) : (
+        ) : products.length > 0 ? (
           <div className="collection-empty" role="status">
             <div>
               <span className="collection-empty__ornament" />
@@ -187,7 +190,8 @@ function Index() {
               {(q || category !== "all") && <button className="collection-empty__reset" onClick={resetFilters}>Clear search and category</button>}
             </div>
           </div>
-        )}
+        ) : null}
+        <JewelleryInspiration category={category} query={q} />
       </section>
 
       <PhotoStudio />
