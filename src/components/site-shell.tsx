@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 
 import { CartDrawer } from "@/components/cart-drawer";
-import { LotusEmblem } from "@/components/brand-mark";
+import { MokkashiLogo } from "@/components/brand-mark";
 
 export function SiteHeader() {
   return (
@@ -12,9 +12,7 @@ export function SiteHeader() {
           <Link to="/" hash="design-studio">Design studio</Link>
         </nav>
         <Link to="/" className="wordmark" aria-label="Mokkashi home">
-          <LotusEmblem className="wordmark__emblem" />
-          <span>Mokkashi</span>
-          <small>INDIAN ARTIFICIAL JEWELLERY</small>
+          <MokkashiLogo className="wordmark__logo" />
         </Link>
         <div className="site-header__actions">
           <Link to="/" hash="collection" className="site-header__discover">Discover pieces</Link>
@@ -35,9 +33,8 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="site-footer__main">
         <div>
-          <Link to="/" className="site-footer__wordmark">
-            <LotusEmblem className="site-footer__emblem" />
-            <span>Mokkashi</span>
+          <Link to="/" className="site-footer__wordmark" aria-label="Mokkashi home">
+            <MokkashiLogo className="site-footer__logo" />
           </Link>
           <p>Jewellery for the stories you wear.</p>
         </div>
