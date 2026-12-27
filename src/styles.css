@@ -172,12 +172,13 @@ html { scroll-behavior: smooth; }
 
 .app-shell { min-height: 100vh; overflow: clip; }
 .site-header { position: relative; z-index: 20; border-bottom: 1px solid var(--border); background: color-mix(in oklab, var(--background) 94%, transparent); }
-.site-header__inner { width: min(100% - 72px, 1360px); height: 104px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+.site-header__inner { width: min(100% - 72px, 1360px); height: 120px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
 .site-header__nav, .site-header__actions { display: flex; align-items: center; gap: 30px; }
 .site-header__nav a, .site-header__discover, .site-header__mobile-nav a { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; color: var(--foreground); transition: color .18s ease; }
 .site-header__nav a:hover, .site-header__discover:hover, .site-header__mobile-nav a:hover { color: var(--primary); }
 .site-header__actions { grid-column: 3; justify-content: flex-end; gap: 24px; }
-.wordmark { grid-column: 2; display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--brand-red-deep); text-decoration: none; }
+.wordmark { grid-column: 2; display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--brand-red-deep); text-decoration: none; }
+.wordmark__emblem { width: 42px; height: 42px; flex: none; filter: drop-shadow(0 2px 12px color-mix(in oklab, var(--brand-gold) 45%, transparent)); }
 .wordmark > span, .site-footer__wordmark { font-family: var(--font-display); font-size: 50px; line-height: 1; letter-spacing: -.055em; font-weight: 500; }
 .wordmark small { color: var(--muted-foreground); font-size: 8px; line-height: 1; letter-spacing: .23em; font-weight: 600; }
 .bag-button { height: 42px; gap: 8px; border-color: var(--line-subtle); background: transparent; padding-inline: 12px; color: var(--foreground); }
@@ -311,7 +312,8 @@ html { scroll-behavior: smooth; }
 
 .site-footer { margin-top: 110px; background: var(--brand-red-deep); color: var(--background); padding: 46px max(36px, calc((100% - 1360px) / 2)) 20px; }
 .site-footer__main { display: flex; justify-content: space-between; align-items: flex-start; gap: 30px; padding-bottom: 38px; }
-.site-footer__wordmark { color: var(--brand-gold); text-decoration: none; }
+.site-footer__wordmark { display: inline-flex; align-items: center; gap: 14px; color: var(--brand-gold); text-decoration: none; }
+.site-footer__emblem { width: 38px; height: 38px; flex: none; }
 .site-footer__main p { margin: 10px 0 0; color: color-mix(in oklab, var(--background) 72%, transparent); font-family: var(--font-display); font-size: 15px; font-style: italic; }
 .site-footer__links { display: flex; flex-wrap: wrap; gap: 24px; }
 .site-footer__links a { color: var(--background); font-size: 9px; letter-spacing: .12em; text-decoration: none; text-transform: uppercase; }
@@ -352,21 +354,23 @@ html { scroll-behavior: smooth; }
 
 @media (max-width: 900px) {
   .site-header__inner, .hero, .category-strip, .section-wrap, .product-page { width: min(100% - 40px, 1360px); }
-  .site-header__inner { height: 88px; }
+  .site-header__inner { height: 104px; }
   .site-header__nav { gap: 16px; }
   .site-header__nav a, .site-header__discover { font-size: 9px; }
   .site-header__actions { gap: 12px; }
   .wordmark > span { font-size: 43px; }
+  .wordmark__emblem { width: 34px; height: 34px; }
   .hero { min-height: 480px; }
   .hero__copy { padding-left: 42px; }
   .hero h1 { font-size: clamp(62px, 8vw, 78px); }
   .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 }
 @media (max-width: 640px) {
-  .site-header__inner { width: calc(100% - 28px); height: 78px; grid-template-columns: 1fr auto 1fr; }
+  .site-header__inner { width: calc(100% - 28px); height: 94px; grid-template-columns: 1fr auto 1fr; }
   .site-header__nav--left, .site-header__discover { display: none; }
   .site-header__actions { gap: 0; }
   .wordmark > span { font-size: 38px; }
+  .wordmark__emblem { width: 26px; height: 26px; }
   .wordmark small { font-size: 7px; letter-spacing: .17em; }
   .bag-button { height: 36px; gap: 6px; padding-inline: 8px; }
   .bag-button__label { display: none; }
@@ -410,6 +414,7 @@ html { scroll-behavior: smooth; }
   .photo-card__description { min-height: 0; }
   .site-footer { margin-top: 75px; padding: 36px 20px 17px; }
   .site-footer__main { flex-direction: column; padding-bottom: 27px; }
+  .site-footer__emblem { width: 28px; height: 28px; }
   .site-footer__links { gap: 14px; }
   .site-footer__links a { font-size: 8px; }
   .site-footer__bottom { font-size: 8px; }
