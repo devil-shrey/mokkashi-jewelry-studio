@@ -1,14 +1,16 @@
-# Welcome to your Lovable project
+# Mokkashi Jewelry Studio
+
+i would like to build a web application for jewellery e-commerce named 'Mokkashi'. Primary colour theme should consist of gold and red . I will upload the logo afterwords. The site name should be in the center of the header with font suitable for jewellery. The site would be primariliy focussed on artificial jewellary from India. The catalogue should consist of jewelleries by categories. It would also have a java backend using spring boot. Site will have payment gateway integrated for online payment. Site will also have search functionality. It will have 2 important functions. 1. Custom design by photo of jewellary and 2. design suggestions based on users costume photo.
 
 This project was built with [Lovable](https://lovable.dev).
 
 ## Build with Lovable
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/e1365d2c-3f1f-4c8c-846f-91724799efed).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
 
@@ -20,10 +22,3 @@ cd <repository-name>
 npm i
 npm run dev
 ```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
